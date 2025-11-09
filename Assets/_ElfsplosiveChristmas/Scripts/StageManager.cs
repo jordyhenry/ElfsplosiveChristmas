@@ -22,7 +22,8 @@ namespace ElfsplosiveChristmas
 
         void Update()
         {
-            foreach (var updatable in _updatableObjectList)
+            var currentUpdatables = _updatableObjectList.ToArray();
+            foreach (var updatable in currentUpdatables)
             {
                 updatable.UpdateObject(Time.deltaTime);
             }
@@ -62,6 +63,12 @@ namespace ElfsplosiveChristmas
         void HandleElfSpawn(Elf elf)
         {
             _collisionSystem.RegisterNotifier(elf.CollisionNotifier);
+            
+            if (!_updatableObjectList.Contains(elf.AI))
+            {
+                elf.SetupMovement();
+                _updatableObjectList.Add(elf.AI);
+            }
         }
     }
 }
