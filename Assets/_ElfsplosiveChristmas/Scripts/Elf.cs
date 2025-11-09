@@ -5,7 +5,7 @@ namespace ElfsplosiveChristmas
 {
     public class Elf : MonoBehaviour
     {
-        public ElfData ElfData { get; private set; }
+        public ElfData ElfData;
 
         public void Setup(ElfData data)
         {
