@@ -122,6 +122,172 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &67369554
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 67369556}
+  - component: {fileID: 67369555}
+  m_Layer: 0
+  m_Name: StageManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &67369555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67369554}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1e3fcd46b086a54cbb2fe96aff7609d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &67369556
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 67369554}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &89000659
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 751724755227388945, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: ElfData.Type
+      value: elf2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4013397505399041724, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_Name
+      value: Elf (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.91
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+--- !u!1001 &704196741
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 751724755227388945, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: ElfData.Type
+      value: elf1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4013397505399041724, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_Name
+      value: Elf (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5373469757018657781, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
 --- !u!1 &1153657068
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,6 +588,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 751724755227388945, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
+      propertyPath: ElfData.Type
+      value: elf1
+      objectReference: {fileID: 0}
     - target: {fileID: 4013397505399041724, guid: a85bc82d6d8100242ade572cdbbd6776, type: 3}
       propertyPath: m_Name
       value: Elf
@@ -477,5 +647,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 1575799928}
   - {fileID: 1567761614}
+  - {fileID: 67369556}
   - {fileID: 1153657072}
   - {fileID: 1605226799073477837}
+  - {fileID: 704196741}
+  - {fileID: 89000659}
