@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace ElfsplosiveChristmas.Pool
+namespace ElfsplosiveChristmas.Spawner
 {
     public class SpawnerSystem
     {

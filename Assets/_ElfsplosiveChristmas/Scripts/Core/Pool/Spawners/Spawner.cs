@@ -1,7 +1,8 @@
 using System;
+using ElfsplosiveChristmas.Pool;
 using UnityEngine;
 
-namespace ElfsplosiveChristmas.Pool
+namespace ElfsplosiveChristmas.Spawner
 {
     public class Spawner<T> : MonoBehaviour where T : Component
     {

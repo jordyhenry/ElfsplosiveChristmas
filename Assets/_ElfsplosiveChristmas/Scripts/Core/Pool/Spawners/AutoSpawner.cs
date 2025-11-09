@@ -1,7 +1,7 @@
 using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
 
-namespace ElfsplosiveChristmas.Pool
+namespace ElfsplosiveChristmas.Spawner
 {
     public class AutoSpawner<T> : Spawner<T>, IUpdatableObject where T : MonoBehaviour
     {
