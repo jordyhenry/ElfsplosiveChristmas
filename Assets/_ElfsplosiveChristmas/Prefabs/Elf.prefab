@@ -80,7 +80,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 655886ef81b9245478e448d8ad617e0b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ElfData:
+  collisionNotifier: {fileID: 3503985972579801637}
+  elfData:
     Type: elf
 --- !u!114 &3503985972579801637
 MonoBehaviour:
@@ -140,10 +141,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.35
-  m_Height: 1.6
+  m_Radius: 0.175
+  m_Height: 0.8
   m_Direction: 1
-  m_Center: {x: 0, y: 0.8, z: 0}
+  m_Center: {x: 0, y: 0.4, z: 0}
 --- !u!1001 &4009455944493194857
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -162,7 +163,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4975057957285203596, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.75
+      value: 0.375
       objectReference: {fileID: 0}
     - target: {fileID: 4975057957285203596, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
       propertyPath: m_LocalPosition.z
