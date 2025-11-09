@@ -50,6 +50,7 @@ MonoBehaviour:
   poolInitialSize: 3
   poolMaxCapacity: 5
   poolLazyLoading: 0
+  spawnIntervalInSeconds: 0
   spawnPoint: {fileID: 4365807155066360325}
 --- !u!1 &4519164250179248024
 GameObject:
@@ -178,7 +179,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: 031 Xmas_Crackers
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2462827969890972064, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
