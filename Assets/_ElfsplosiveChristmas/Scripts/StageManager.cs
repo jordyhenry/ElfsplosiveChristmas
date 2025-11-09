@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using ElfsplosiveChristmas.Collision;
 using ElfsplosiveChristmas.Pool;
+using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas
@@ -10,18 +12,30 @@ namespace ElfsplosiveChristmas
     {
         private CollisionSystem _collisionSystem;
         private SpawnerSystem _spawnerSystem;
-        
-        async void Start()
+        private List<IUpdatableObject> _updatableObjectList = new();
+
+        void Start()
         {
             SetupCollisionSystem();
             SetupSpawners();
+            SetupUpdatableObjects();
+        }
 
-            await Task.Delay(1000);
-            _spawnerSystem.SpawnElf("elf");
-            await Task.Delay(1000);
-            _spawnerSystem.SpawnElfAtPosition("elf", Vector3.zero);
+        void Update()
+        {
+            foreach (var updatable in _updatableObjectList)
+            {
+                updatable.UpdateObject(Time.deltaTime);
+            }
         }
         
+        void SetupUpdatableObjects()
+        {
+            _updatableObjectList = FindObjectsOfType<MonoBehaviour>()
+                .OfType<IUpdatableObject>()
+                .ToList();
+        }
+
         void SetupSpawners()
         {
             var elfSpawners = FindObjectsOfType<ElfSpawner>().ToList();
