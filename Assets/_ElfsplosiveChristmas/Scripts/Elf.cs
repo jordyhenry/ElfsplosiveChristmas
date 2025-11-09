@@ -1,15 +1,25 @@
+using ElfsplosiveChristmas.Collision;
 using ElfsplosiveChristmas.Domain;
+using ElfsplosiveChristmas.Pool;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas
 {
-    public class Elf : MonoBehaviour
+    public class Elf : MonoBehaviour, IPoolable
     {
-        public ElfData ElfData;
+        [SerializeField] private ElfCollisionNotifier collisionNotifier;
+        [SerializeField] private ElfData elfData;
 
+        public ElfCollisionNotifier CollisionNotifier { get => collisionNotifier; }
+        public string ElfType => elfData.Type;
+        
         public void Setup(ElfData data)
         {
-            ElfData = data;
+            elfData = data;
+        }
+
+        public void OnResetFromPool()
+        {
         }
     }
 }

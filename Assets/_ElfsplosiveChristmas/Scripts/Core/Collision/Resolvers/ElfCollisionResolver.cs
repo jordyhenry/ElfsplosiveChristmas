@@ -25,7 +25,7 @@ namespace ElfsplosiveChristmas.Collision
                 return; // prevent resolving the same collision twice
             }
 
-            if (e1.ElfData.Type == e2.ElfData.Type)
+            if (e1.ElfType == e2.ElfType)
             {
                 _onElfsFromSameTypeCollide?.Invoke(e1);
                 return;
