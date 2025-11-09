@@ -1,0 +1,24 @@
+using ElfsplosiveChristmas.Updatable;
+using UnityEngine;
+
+namespace ElfsplosiveChristmas.Pool
+{
+    public class AutoSpawner<T> : Spawner<T>, IUpdatableObject where T : MonoBehaviour
+    {
+        [Header("Auto Spawner")]
+        [SerializeField] float spawnIntervalInSeconds;
+        private float deltaTimeSinceLastSpawn = float.MaxValue;
+
+        public void UpdateObject(float deltaTime)
+        {
+            deltaTimeSinceLastSpawn += deltaTime;
+            if (deltaTimeSinceLastSpawn >= spawnIntervalInSeconds)
+            {
+                if (Spawn() != null) // if we can spawn we reset the timer
+                {
+                    deltaTimeSinceLastSpawn = 0f;
+                }
+            }
+        }
+    }
+}

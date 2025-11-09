@@ -1,10 +1,10 @@
-using System;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas.Pool
 {
-    public class ElfSpawner : Spawner<Elf>
+    public class ElfSpawner : AutoSpawner<Elf>
     {
+        [Header("Elf Spawner")]
         [SerializeField] private Transform spawnPoint;
         public string SpawnedElfType => prefab.ElfType;
 

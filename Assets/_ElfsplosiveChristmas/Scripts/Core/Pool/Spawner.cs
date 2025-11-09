@@ -5,6 +5,7 @@ namespace ElfsplosiveChristmas.Pool
 {
     public class Spawner<T> : MonoBehaviour where T : Component
     {
+        [Header("Spawner")]
         [SerializeField] protected T prefab;
         [SerializeField] private int poolInitialSize;
         [SerializeField] private int poolMaxCapacity;
@@ -35,7 +36,7 @@ namespace ElfsplosiveChristmas.Pool
             var obj = _pool.Get();
             if (obj == null)
             {
-                Debug.LogWarning($"could not get object {nameof(T)} from pool");
+                Debug.LogWarning($"could not get new {nameof(obj)} from pool");
                 return null;
             }
 
