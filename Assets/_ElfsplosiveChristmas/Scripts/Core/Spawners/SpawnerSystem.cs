@@ -38,14 +38,6 @@ namespace ElfsplosiveChristmas.Spawner
             }
         }
 
-        public void SpawnElf(ColorTypeEnum elfType)
-        {
-            if (_elfSpawnersByType.TryGetValue(elfType, out var spawner))
-            {
-                spawner.Spawn();
-            }
-        }
-
         public void UnspawnElf(Elf elf)
         {
             if (_elfSpawnersByType.TryGetValue(elf.ElfType, out var spawner))
