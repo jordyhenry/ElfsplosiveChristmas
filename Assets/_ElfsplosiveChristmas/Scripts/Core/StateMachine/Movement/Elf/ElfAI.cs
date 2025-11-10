@@ -1,12 +1,11 @@
 using ElfsplosiveChristmas.Domain;
-using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
 using UnityEngine.AI;
 
 namespace ElfsplosiveChristmas.State
 {
     [RequireComponent(typeof(NavMeshAgent))]
-    public class ElfAI : MonoBehaviour, IUpdatableObject
+    public class ElfAI : MonoBehaviour
     {
         private NavMeshAgent _navMeshAgent;
         private StateMachine _stateMachine;
@@ -27,7 +26,7 @@ namespace ElfsplosiveChristmas.State
             StartWander();
         }
 
-        public void UpdateObject(float deltaTime)
+        public void UpdateStateMachine(float deltaTime)
         {
             _stateMachine?.UpdateState(deltaTime);
         }

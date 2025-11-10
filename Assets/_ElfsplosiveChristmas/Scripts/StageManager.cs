@@ -72,10 +72,10 @@ namespace ElfsplosiveChristmas
 
             _collisionSystem.RegisterNotifier(elf.CollisionNotifier);
 
-            if (!_updatableObjectList.Contains(elf.AI))
+            if (!_updatableObjectList.Contains(elf))
             {
                 elf.SetupMovement();
-                _updatableObjectList.Add(elf.AI);
+                _updatableObjectList.Add(elf);
             }
         }
     }

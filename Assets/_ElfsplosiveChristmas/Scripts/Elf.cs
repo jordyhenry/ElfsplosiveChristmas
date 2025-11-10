@@ -43,6 +43,7 @@ namespace ElfsplosiveChristmas
         public void UpdateObject(float deltaTime)
         {
             timeSinceLastCollision += deltaTime;
+            AI.UpdateStateMachine(deltaTime);
         }
 
         public void ResetCollisionCooldown()
