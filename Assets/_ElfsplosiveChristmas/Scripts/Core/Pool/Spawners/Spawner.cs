@@ -57,7 +57,7 @@ namespace ElfsplosiveChristmas.Spawner
             return obj;
         }
 
-        public void Despawn(T obj)
+        public void Unspawn(T obj)
         {
             obj.gameObject.SetActive(false);
 

@@ -59,8 +59,8 @@ namespace ElfsplosiveChristmas
 
         void HandleCollisionBetweenElfsFromDifferentType(Elf e1, Elf e2)
         {
-            Debug.Log($"explode elf {e1.name}");
-            Debug.Log($"explode elf {e2.name}");
+            _spawnerSystem.UnspawnElf(e1);
+            _spawnerSystem.UnspawnElf(e2);
         }
 
         void HandleElfSpawn(Elf elf)

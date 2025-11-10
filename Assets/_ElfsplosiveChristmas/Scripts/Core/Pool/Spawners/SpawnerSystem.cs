@@ -44,5 +44,13 @@ namespace ElfsplosiveChristmas.Spawner
                 spawner.Spawn();
             }
         }
+
+        public void UnspawnElf(Elf elf)
+        {
+            if (_elfSpawnersByType.TryGetValue(elf.ElfType, out var spawner))
+            {
+                spawner.Unspawn(elf);
+            }
+        }
     }    
 }
