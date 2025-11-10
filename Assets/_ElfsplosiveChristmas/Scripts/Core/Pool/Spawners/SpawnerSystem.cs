@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using ElfsplosiveChristmas.Domain;
 using UnityEngine;
 
@@ -52,5 +53,7 @@ namespace ElfsplosiveChristmas.Spawner
                 spawner.Unspawn(elf);
             }
         }
+
+        public List<ElfSpawner> GetActiveElfSpawners() => _elfSpawnersByType.Values.ToList();
     }    
 }

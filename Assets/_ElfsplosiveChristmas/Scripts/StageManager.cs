@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using ElfsplosiveChristmas.Collision;
@@ -20,13 +21,11 @@ namespace ElfsplosiveChristmas
         private GameUIViewController _gameUIViewController;
 
         void Start()
-        {
-            _viewControllerFactory = new(viewCollection);
-            _gameUIViewController = _viewControllerFactory.CreateGameUIViewController();
-
+        {           
             SetupCollisionSystem();
             SetupSpawners();
             SetupUpdatableObjects();
+            SetupGameUIView();
         }
 
         void Update()
@@ -56,6 +55,24 @@ namespace ElfsplosiveChristmas
             var collisionResolver = new ElfCollisionResolver(HandleCollisionBetweenElfsFromSameType, HandleCollisionBetweenElfsFromDifferentType);
             _collisionSystem = new CollisionSystem();
             _collisionSystem.RegisterResolver(collisionResolver);
+        }
+
+        void SetupGameUIView()
+        {
+             _viewControllerFactory = new(viewCollection);
+            _gameUIViewController = _viewControllerFactory.CreateGameUIViewController();
+
+            var elfSpawnerWithColor = new List<Tuple<UIColorScheme, ElfSpawner>>();
+            var activeElfSpawners = _spawnerSystem.GetActiveElfSpawners();
+            foreach(var elfSpawner in activeElfSpawners)
+            {
+                if (stageColorConfiguration.TryGetColorConfiguration(elfSpawner.SpawnedElfType, out var colorConfiguration))
+                {
+                    elfSpawnerWithColor.Add(new (colorConfiguration.UIColorScheme, elfSpawner));   
+                }
+            }
+
+            _gameUIViewController.ShowView(elfSpawnerWithColor);
         }
 
         void HandleCollisionBetweenElfsFromSameType(Elf e1, Elf e2)
