@@ -66,7 +66,7 @@ namespace ElfsplosiveChristmas.Spawner
                 Destroy(obj.gameObject);
         }
 
-        void ResetObject(T obj)
+        protected virtual void ResetObject(T obj)
         {
              var go = obj.gameObject;
             go.SetActive(true);

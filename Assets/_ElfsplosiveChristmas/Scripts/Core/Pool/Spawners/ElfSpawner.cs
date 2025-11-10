@@ -30,5 +30,12 @@ namespace ElfsplosiveChristmas.Spawner
             elf.Setup(elfData.Data);
             return elf;
         }
+
+        protected override void ResetObject(Elf elf)
+        {
+            elf.transform.position = spawnPoint.position;
+            elf.transform.rotation = spawnPoint.rotation;
+            base.ResetObject(elf);
+        }
     }
 }
