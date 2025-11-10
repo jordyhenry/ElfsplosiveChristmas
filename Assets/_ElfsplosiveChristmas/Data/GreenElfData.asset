@@ -16,5 +16,5 @@ MonoBehaviour:
     ColorType: 1
     AwarenessRadius: 5
     ArriveDistanceThreshold: 0.15
-    WalkingSpeed: 0.5
+    WalkingSpeed: 1
     CollisionCooldown: 2
