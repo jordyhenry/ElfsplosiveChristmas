@@ -118,14 +118,14 @@ public class ElfCollisionResolverTests
     }
     
     [Test]
-    public void ElfCollisionResolverCanResolveIfAtLeastOneElfIsNotOnCooldown()
+    public void ElfCollisionResolverCannotResolveIfAtLeastOneElfIsNotOnCooldown()
     {
         var elfCollisionResolver = new ElfCollisionResolver(null, null);
 
         var elf1 = CreateElfOfType(ColorTypeEnum.Red);
         var elf2 = CreateElfOfType(ColorTypeEnum.Red, 5f);
 
-        Assert.True(elfCollisionResolver.CanResolve(elf1, elf2));
-        Assert.True(elfCollisionResolver.CanResolve(elf2, elf1));
+        Assert.False(elfCollisionResolver.CanResolve(elf1, elf2));
+        Assert.False(elfCollisionResolver.CanResolve(elf2, elf1));
     }
 }

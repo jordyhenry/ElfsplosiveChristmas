@@ -19,7 +19,7 @@ namespace ElfsplosiveChristmas.Collision
             if (a is Elf elfA && b is Elf elfB)
             {
                 if (elfA == elfB) return false;
-                if (elfA.IsOnCollisionCooldown && elfB.IsOnCollisionCooldown) return false;
+                if (elfA.IsOnCollisionCooldown || elfB.IsOnCollisionCooldown) return false;
                 return true;
             }
             
