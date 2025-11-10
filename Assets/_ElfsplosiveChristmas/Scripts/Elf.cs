@@ -3,11 +3,12 @@ using ElfsplosiveChristmas.Domain;
 using ElfsplosiveChristmas.Pool;
 using ElfsplosiveChristmas.Render;
 using ElfsplosiveChristmas.State;
+using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas
 {
-    public class Elf : MonoBehaviour, IPoolable
+    public class Elf : MonoBehaviour, IPoolable, IUpdatableObject
     {
         [SerializeField] private ElfCollisionNotifier collisionNotifier;
         [SerializeField] private ElfAI elfAI;
@@ -17,6 +18,8 @@ namespace ElfsplosiveChristmas
         public ElfCollisionNotifier CollisionNotifier { get => collisionNotifier; }
         public ElfAI AI => elfAI;
         public ColorTypeEnum ElfType => _elfData.ColorType;
+        private float timeSinceLastCollision;
+        public bool IsOnCollisionCooldown => timeSinceLastCollision < _elfData.CollisionCooldown;
 
         public void Setup(ElfData data)
         {
@@ -35,6 +38,16 @@ namespace ElfsplosiveChristmas
 
         public void OnResetFromPool()
         {
+        }
+
+        public void UpdateObject(float deltaTime)
+        {
+            timeSinceLastCollision += deltaTime;
+        }
+
+        public void ResetCollisionCooldown()
+        {
+            timeSinceLastCollision = 0f;
         }
     }
 }
