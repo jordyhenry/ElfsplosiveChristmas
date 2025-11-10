@@ -44,6 +44,7 @@ GameObject:
   - component: {fileID: 751724755227388945}
   - component: {fileID: 3503985972579801637}
   - component: {fileID: 3799660023007062724}
+  - component: {fileID: 8757218721913972097}
   - component: {fileID: 4993306195099534240}
   - component: {fileID: 2519397176336531593}
   - component: {fileID: 796214147491676399}
@@ -53,7 +54,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5373469757018657781
 Transform:
   m_ObjectHideFlags: 0
@@ -84,11 +85,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   collisionNotifier: {fileID: 3503985972579801637}
   elfAI: {fileID: 3799660023007062724}
-  elfData:
-    Type: elf
-    AwarenessRadius: 3
-    ArriveDistanceThreshold: 0.1
-    WalkingSpeed: 1.5
+  elfRenderer: {fileID: 8757218721913972097}
 --- !u!114 &3503985972579801637
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -113,6 +110,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555e7292a0be0b74ba8dcfab1b067e2f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8757218721913972097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4013397505399041724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f869efd2572b1fd42aba7a2f9eb45326, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetRenderer: {fileID: 8263689881936089605}
+  _shaderColorPropertyName: _Color
+  ShirtMaterialIndex: 1
+  SkirtMaterialIndex: 2
+  ScarfMaterialIndex: 3
+  HatMaterialIndex: 4
+  HatTopMaterialIndex: 7
+  ShoesMaterialIndex: 9
 --- !u!54 &4993306195099534240
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -193,6 +210,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3242453050588606912}
     m_Modifications:
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: e35b2a1eece776348ae23c9a46447085, type: 2}
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[2]
+      value: 
+      objectReference: {fileID: 2100000, guid: f7d51f5a3bea7c74e95d3d19db065c3b, type: 2}
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[3]
+      value: 
+      objectReference: {fileID: 2100000, guid: e40ad2d55608d9243b27a1c18872707f, type: 2}
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[4]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6ed7a4b8e84fe3840a80c47b25a477d7, type: 2}
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[7]
+      value: 
+      objectReference: {fileID: 2100000, guid: 6ed7a4b8e84fe3840a80c47b25a477d7, type: 2}
+    - target: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+      propertyPath: m_Materials.Array.data[9]
+      value: 
+      objectReference: {fileID: 2100000, guid: 81b5cc944a4c84146b1411ecfa257a59, type: 2}
     - target: {fileID: 4975057957284778668, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
       propertyPath: m_Name
       value: 063 Xmas_Girl
@@ -243,6 +284,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+--- !u!23 &8263689881936089605 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 4975057957282778220, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}
+  m_PrefabInstance: {fileID: 4009455944493194857}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8263689881938514149 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4975057957285203596, guid: f96fc0d0339e44488b43415632e3caeb, type: 3}

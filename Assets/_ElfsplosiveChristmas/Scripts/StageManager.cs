@@ -61,11 +61,16 @@ namespace ElfsplosiveChristmas
             Debug.Log($"explode elf {e1.name}");
             Debug.Log($"explode elf {e2.name}");
         }
-        
+
         void HandleElfSpawn(Elf elf)
         {
+            if (stageColorConfiguration.TryGetColorConfiguration(elf.ElfType, out var colorConfiguration))
+            {
+                elf.SetColorConfiguration(colorConfiguration);
+            }
+
             _collisionSystem.RegisterNotifier(elf.CollisionNotifier);
-            
+
             if (!_updatableObjectList.Contains(elf.AI))
             {
                 elf.SetupMovement();
