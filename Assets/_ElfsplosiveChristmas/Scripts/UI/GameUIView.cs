@@ -38,7 +38,7 @@ namespace ElfsplosiveChristmas.UI
         {
             _isPanelVisible = !_isPanelVisible;
             elfSpawnerViewContainer.gameObject.SetActive(_isPanelVisible);
-            togglePanelButtonText.text = _isPanelVisible ? "i" : "X";
+            togglePanelButtonText.text = _isPanelVisible ? "X" : "i";
         }   
     }
 }
