@@ -22,6 +22,7 @@ namespace ElfsplosiveChristmas.Spawner
                 _elfSpawnersByType.Add(elfSpawner.SpawnedElfType, elfSpawner);
                 if (stageColorConfiguration.TryGetColorConfiguration(elfSpawner.SpawnedElfType, out var colorConfiguration))
                 {
+                    elfSpawner.SetColorConfiguration(colorConfiguration);
                 }
                 elfSpawner.OnSpawned -= onElfSpawned;
                 elfSpawner.OnSpawned += onElfSpawned;

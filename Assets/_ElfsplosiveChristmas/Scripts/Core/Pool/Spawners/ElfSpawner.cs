@@ -1,4 +1,5 @@
 using ElfsplosiveChristmas.Domain;
+using ElfsplosiveChristmas.Render;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas.Spawner
@@ -7,8 +8,12 @@ namespace ElfsplosiveChristmas.Spawner
     {
         [Header("Elf Spawner")]
         [SerializeField] private ElfDataScriptable elfData;
+        [SerializeField] private ElfSpawnerRenderer elfSpawnerRenderer;
         [SerializeField] private Transform spawnPoint;
         public ColorTypeEnum SpawnedElfType => elfData.Data.ColorType;
+
+        public void SetColorConfiguration(ColorConfiguration colorConfiguration) =>
+            elfSpawnerRenderer.Setup(colorConfiguration);
 
         protected override Elf FactoryMethod()
         {

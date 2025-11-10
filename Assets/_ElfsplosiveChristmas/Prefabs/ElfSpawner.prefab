@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3601508551506369838}
   - component: {fileID: 2004722250593747285}
+  - component: {fileID: 4798612423930598124}
   m_Layer: 0
   m_Name: ElfSpawner
   m_TagString: Untagged
@@ -51,7 +52,26 @@ MonoBehaviour:
   poolMaxCapacity: 5
   poolLazyLoading: 0
   spawnIntervalInSeconds: 0
+  elfData: {fileID: 0}
+  elfSpawnerRenderer: {fileID: 4798612423930598124}
   spawnPoint: {fileID: 4365807155066360325}
+--- !u!114 &4798612423930598124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4103307813044488918}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c9bb0e410be14f46b237a86b2402570, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetRenderer: {fileID: 990475588725392597}
+  _shaderColorPropertyName: _Color
+  TopMaterialIndex: 1
+  Color1MaterialIndex: 2
+  Color2MaterialIndex: 3
 --- !u!1 &4519164250179248024
 GameObject:
   m_ObjectHideFlags: 0
@@ -179,6 +199,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: 031 Xmas_Crackers
       objectReference: {fileID: 0}
+    - target: {fileID: 2462827969895055808, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: b95f2c49743406a40a09195e48dcd0e6, type: 2}
+    - target: {fileID: 2462827969895055808, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
+      propertyPath: m_Materials.Array.data[2]
+      value: 
+      objectReference: {fileID: 2100000, guid: f7af03876c0b51346833f4b57712de58, type: 2}
+    - target: {fileID: 2462827969895055808, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
+      propertyPath: m_Materials.Array.data[3]
+      value: 
+      objectReference: {fileID: 2100000, guid: b0061e46499a6dc40b21e8c51f4a2e66, type: 2}
     m_RemovedComponents:
     - {fileID: 2462827969890972064, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
     m_RemovedGameObjects: []
@@ -188,5 +220,10 @@ PrefabInstance:
 --- !u!4 &990475588723099189 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2462827969892631328, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
+  m_PrefabInstance: {fileID: 3428181261423838485}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &990475588725392597 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2462827969895055808, guid: 8ddbf37c2122d44ccb6e2b100e7e8412, type: 3}
   m_PrefabInstance: {fileID: 3428181261423838485}
   m_PrefabAsset: {fileID: 0}
