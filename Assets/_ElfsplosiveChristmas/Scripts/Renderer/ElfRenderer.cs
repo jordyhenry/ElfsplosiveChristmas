@@ -18,7 +18,6 @@ namespace ElfsplosiveChristmas.Render
         
         void Setup(ElfColorSchema colorSchema)
         {
-            // This is ugly, I'm sorry :(
             SetMaterialColor(ShirtMaterialIndex, colorSchema.ShirtColor);
             SetMaterialColor(SkirtMaterialIndex, colorSchema.SkirtColor);
             SetMaterialColor(ScarfMaterialIndex, colorSchema.ScarfColor);

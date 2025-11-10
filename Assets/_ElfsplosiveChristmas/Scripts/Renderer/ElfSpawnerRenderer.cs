@@ -15,7 +15,6 @@ namespace ElfsplosiveChristmas.Render
 
         public void Setup(ElfSpawnerColorSchema colorSchema)
         {
-            // This is ugly, I'm sorry :(
             SetMaterialColor(TopMaterialIndex, colorSchema.TopColor);
             SetMaterialColor(Color1MaterialIndex, colorSchema.Color1);
             SetMaterialColor(Color2MaterialIndex, colorSchema.Color2);
