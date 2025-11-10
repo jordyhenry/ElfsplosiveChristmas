@@ -15,6 +15,6 @@ namespace ElfsplosiveChristmas.Extensions
         }
 
         public static bool ArrivedDestination(this NavMeshAgent navMeshAgent, float arriveDestinationDistanceThreshold)
-            => navMeshAgent.remainingDistance < arriveDestinationDistanceThreshold;
+            => navMeshAgent.isOnNavMesh && navMeshAgent.remainingDistance < arriveDestinationDistanceThreshold;
     }
 }
