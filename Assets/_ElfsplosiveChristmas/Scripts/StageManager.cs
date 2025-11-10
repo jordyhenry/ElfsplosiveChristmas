@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using ElfsplosiveChristmas.Collision;
+using ElfsplosiveChristmas.Domain;
 using ElfsplosiveChristmas.Spawner;
 using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace ElfsplosiveChristmas
 {
     public class StageManager : MonoBehaviour
     {
+        [SerializeField] private ColorConfigurationScriptable stageColorConfiguration;
         private CollisionSystem _collisionSystem;
         private SpawnerSystem _spawnerSystem;
         private List<IUpdatableObject> _updatableObjectList = new();
@@ -39,7 +41,7 @@ namespace ElfsplosiveChristmas
         void SetupSpawners()
         {
             var elfSpawners = FindObjectsOfType<ElfSpawner>().ToList();
-            _spawnerSystem = new(elfSpawners, HandleElfSpawn);
+            _spawnerSystem = new(elfSpawners, HandleElfSpawn, stageColorConfiguration);
         }
 
         void SetupCollisionSystem()

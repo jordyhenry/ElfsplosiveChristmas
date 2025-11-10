@@ -1,30 +1,34 @@
 using System;
 using System.Collections.Generic;
+using ElfsplosiveChristmas.Domain;
 using UnityEngine;
 
 namespace ElfsplosiveChristmas.Spawner
 {
     public class SpawnerSystem
     {
-        private Dictionary<string, ElfSpawner> _elfSpawnersByType = new();
+        private Dictionary<ColorTypeEnum, ElfSpawner> _elfSpawnersByType = new();
 
-        public SpawnerSystem(List<ElfSpawner> elfSpawners, Action<Elf> onElfSpawned)
+        public SpawnerSystem(List<ElfSpawner> elfSpawners, Action<Elf> onElfSpawned, ColorConfigurationScriptable stageColorConfiguration)
         {
-            SetupElfSpawners(elfSpawners, onElfSpawned);
+            SetupElfSpawners(elfSpawners, onElfSpawned, stageColorConfiguration);
         }
 
-        void SetupElfSpawners(List<ElfSpawner> elfSpawners, Action<Elf> onElfSpawned)
+        void SetupElfSpawners(List<ElfSpawner> elfSpawners, Action<Elf> onElfSpawned, ColorConfigurationScriptable stageColorConfiguration)
         {
             _elfSpawnersByType.Clear();
             foreach (var elfSpawner in elfSpawners)
             {
                 _elfSpawnersByType.Add(elfSpawner.SpawnedElfType, elfSpawner);
+                if (stageColorConfiguration.TryGetColorConfiguration(elfSpawner.SpawnedElfType, out var colorConfiguration))
+                {
+                }
                 elfSpawner.OnSpawned -= onElfSpawned;
                 elfSpawner.OnSpawned += onElfSpawned;
             }
         }
 
-        public void SpawnElfAtPosition(string elfType, Vector3 position)
+        public void SpawnElfAtPosition(ColorTypeEnum elfType, Vector3 position)
         {
             if (_elfSpawnersByType.TryGetValue(elfType, out var spawner))
             {
@@ -32,7 +36,7 @@ namespace ElfsplosiveChristmas.Spawner
             }
         }
 
-        public void SpawnElf(string elfType)
+        public void SpawnElf(ColorTypeEnum elfType)
         {
             if (_elfSpawnersByType.TryGetValue(elfType, out var spawner))
             {
