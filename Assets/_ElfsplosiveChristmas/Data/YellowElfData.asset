@@ -17,3 +17,4 @@ MonoBehaviour:
     AwarenessRadius: 3
     ArriveDistanceThreshold: 0.15
     WalkingSpeed: 1
+    CollisionCooldown: 1

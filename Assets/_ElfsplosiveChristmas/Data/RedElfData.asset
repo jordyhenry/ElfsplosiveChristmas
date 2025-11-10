@@ -13,14 +13,8 @@ MonoBehaviour:
   m_Name: RedElfData
   m_EditorClassIdentifier: 
   data:
-    ColorTypeSchema:
-      ColorType: 0
-      ElfColorSchema:
-        ShirtColor: {r: 1, g: 0, b: 0, a: 1}
-        SkirtColor: {r: 1, g: 0.3529412, b: 0.3529412, a: 1}
-        HatColor: {r: 1, g: 0.3529412, b: 0.3529412, a: 1}
-        ShoesColor: {r: 0.4627451, g: 0, b: 0, a: 1}
-        ScarfColor: {r: 0.4627451, g: 0, b: 0, a: 1}
+    ColorType: 0
     AwarenessRadius: 3
     ArriveDistanceThreshold: 0.15
     WalkingSpeed: 1.5
+    CollisionCooldown: 2

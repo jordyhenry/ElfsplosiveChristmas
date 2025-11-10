@@ -9,5 +9,6 @@ namespace ElfsplosiveChristmas.Domain
         public float AwarenessRadius;
         public float ArriveDistanceThreshold;
         public float WalkingSpeed;
+        public float CollisionCooldown;
     }
 }
