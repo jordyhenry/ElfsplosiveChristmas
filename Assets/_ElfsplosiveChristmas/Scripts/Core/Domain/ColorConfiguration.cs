@@ -32,11 +32,19 @@ namespace ElfsplosiveChristmas.Domain
     }
 
     [Serializable]
+    public struct UIColorScheme
+    {
+        public Color BackgroundColor;
+        public Color SliderFillColor;
+    }
+
+    [Serializable]
     public class ColorConfiguration
     {
         public ColorTypeEnum ColorType;
 
         public ElfColorSchema ElfColorSchema;
         public ElfSpawnerColorSchema ElfSpawnerColorSchema;
+        public UIColorScheme UIColorScheme;
     }
 }

@@ -24,6 +24,9 @@ MonoBehaviour:
       TopColor: {r: 1, g: 0.28773582, b: 0.28773582, a: 1}
       Color1: {r: 1, g: 0, b: 0, a: 1}
       Color2: {r: 1, g: 1, b: 1, a: 1}
+    UIColorScheme:
+      BackgroundColor: {r: 1, g: 0.3529412, b: 0.3529412, a: 0.5019608}
+      SliderFillColor: {r: 1, g: 0, b: 0, a: 1}
   - ColorType: 1
     ElfColorSchema:
       ShirtColor: {r: 0, g: 1, b: 0.09174371, a: 1}
@@ -35,6 +38,9 @@ MonoBehaviour:
       TopColor: {r: 0.3160377, g: 1, b: 0.42417908, a: 1}
       Color1: {r: 0, g: 1, b: 0.013357401, a: 1}
       Color2: {r: 1, g: 1, b: 1, a: 1}
+    UIColorScheme:
+      BackgroundColor: {r: 0.4745098, g: 1, b: 0.5254902, a: 0.5019608}
+      SliderFillColor: {r: 0.036335777, g: 0.509434, b: 0, a: 1}
   - ColorType: 2
     ElfColorSchema:
       ShirtColor: {r: 0, g: 0.5172882, b: 1, a: 1}
@@ -46,6 +52,9 @@ MonoBehaviour:
       TopColor: {r: 0.3176471, g: 0.8847304, b: 1, a: 1}
       Color1: {r: 0, g: 0.30689335, b: 1, a: 1}
       Color2: {r: 1, g: 1, b: 1, a: 1}
+    UIColorScheme:
+      BackgroundColor: {r: 0.29803923, g: 0.85882354, b: 1, a: 0.5019608}
+      SliderFillColor: {r: 0, g: 0.072753906, b: 1, a: 1}
   - ColorType: 3
     ElfColorSchema:
       ShirtColor: {r: 0.94313097, g: 1, b: 0.33490568, a: 1}
@@ -57,3 +66,6 @@ MonoBehaviour:
       TopColor: {r: 1, g: 0.994378, b: 0, a: 1}
       Color1: {r: 0.5566038, g: 0.47411555, b: 0, a: 1}
       Color2: {r: 1, g: 1, b: 1, a: 1}
+    UIColorScheme:
+      BackgroundColor: {r: 1, g: 0.62352943, b: 0, a: 0.5019608}
+      SliderFillColor: {r: 1, g: 0.9039522, b: 0, a: 1}
