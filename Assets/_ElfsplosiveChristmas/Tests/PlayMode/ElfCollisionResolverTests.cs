@@ -1,16 +1,19 @@
 using System;
 using ElfsplosiveChristmas;
 using ElfsplosiveChristmas.Collision;
+using ElfsplosiveChristmas.Domain;
 using NUnit.Framework;
 using UnityEngine;
 
 public class ElfCollisionResolverTests
 {
-    Elf CreateElfOfType(string elfType)
+    Elf CreateElfOfType(ColorTypeEnum elfType)
     {
         var go = new GameObject();
         var elf = go.AddComponent<Elf>();
-        elf.Setup(new () { Type = elfType });
+        elf.Setup(new () { 
+            ColorType =  elfType
+        });
         return elf;
     }
 
@@ -28,8 +31,8 @@ public class ElfCollisionResolverTests
             (_, _) => { elfsFromDifferentTypeCollided = true; }
         );
 
-        var e1 = CreateElfOfType("elf");
-        var e2 = CreateElfOfType("elf");
+        var e1 = CreateElfOfType(ColorTypeEnum.Red);
+        var e2 = CreateElfOfType(ColorTypeEnum.Red);
         elfCollisionResolver.Resolve(e1, e2);
 
         Assert.True(elfsFromSameTypeCollided);
@@ -46,8 +49,8 @@ public class ElfCollisionResolverTests
             (_, _) => { elfsFromDifferentTypeCollided = true; }
         );
 
-        var e1 = CreateElfOfType("elf1");
-        var e2 = CreateElfOfType("elf2");
+        var e1 = CreateElfOfType(ColorTypeEnum.Red);
+        var e2 = CreateElfOfType(ColorTypeEnum.Green);
         elfCollisionResolver.Resolve(e1, e2);
 
         Assert.True(elfsFromDifferentTypeCollided);
@@ -63,8 +66,8 @@ public class ElfCollisionResolverTests
             null
         );
 
-        var e1 = CreateElfOfType("elf");
-        var e2 = CreateElfOfType("elf");
+        var e1 = CreateElfOfType(ColorTypeEnum.Red);
+        var e2 = CreateElfOfType(ColorTypeEnum.Red);
         elfCollisionResolver.Resolve(e1, e2);
         elfCollisionResolver.Resolve(e2, e1);
 

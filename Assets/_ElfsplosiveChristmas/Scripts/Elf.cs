@@ -12,18 +12,19 @@ namespace ElfsplosiveChristmas
         [SerializeField] private ElfAI elfAI;
         [SerializeField] private ElfData elfData;
 
+        private ElfData _elfData;
         public ElfCollisionNotifier CollisionNotifier { get => collisionNotifier; }
         public ElfAI AI => elfAI;
-        public string ElfType => elfData.Type;
+        public ColorTypeEnum ElfType => _elfData.ColorType;
 
         public void Setup(ElfData data)
         {
-            elfData = data;
+            _elfData = data;
         }
         
         public void SetupMovement()
         {
-            AI.Setup(elfData);
+            AI.Setup(_elfData);
         }
 
         public void OnResetFromPool()
