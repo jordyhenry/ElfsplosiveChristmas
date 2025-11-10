@@ -3,6 +3,7 @@ using System.Linq;
 using ElfsplosiveChristmas.Collision;
 using ElfsplosiveChristmas.Domain;
 using ElfsplosiveChristmas.Spawner;
+using ElfsplosiveChristmas.UI;
 using ElfsplosiveChristmas.Updatable;
 using UnityEngine;
 
@@ -11,12 +12,18 @@ namespace ElfsplosiveChristmas
     public class StageManager : MonoBehaviour
     {
         [SerializeField] private ColorConfigurationScriptable stageColorConfiguration;
+        [SerializeField] private ViewCollection viewCollection;
         private CollisionSystem _collisionSystem;
         private SpawnerSystem _spawnerSystem;
         private List<IUpdatableObject> _updatableObjectList = new();
+        private ViewControllerFactory _viewControllerFactory;
+        private GameUIViewController _gameUIViewController;
 
         void Start()
         {
+            _viewControllerFactory = new(viewCollection);
+            _gameUIViewController = _viewControllerFactory.CreateGameUIViewController();
+
             SetupCollisionSystem();
             SetupSpawners();
             SetupUpdatableObjects();
