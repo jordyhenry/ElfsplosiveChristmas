@@ -14,7 +14,17 @@ namespace ElfsplosiveChristmas.Collision
             _onElfsFromSameTypeCollide = onElfsFromSameTypeCollide;
         }
 
-        public bool CanResolve(object a, object b) => a is Elf && b is Elf && a != b;
+        public bool CanResolve(object a, object b)
+        {
+            if (a is Elf elfA && b is Elf elfB)
+            {
+                if (elfA == elfB) return false;
+                if (elfA.IsOnCollisionCooldown && elfB.IsOnCollisionCooldown) return false;
+                return true;
+            }
+            
+            return false;
+        } 
 
         public void Resolve(object a, object b) =>
             Resolve((Elf)a, (Elf)b);
@@ -25,6 +35,9 @@ namespace ElfsplosiveChristmas.Collision
             {
                 return; // prevent resolving the same collision twice
             }
+
+            e1.ResetCollisionCooldown();
+            e1.ResetCollisionCooldown();
 
             if (e1.ElfType == e2.ElfType)
             {

@@ -7,12 +7,13 @@ using UnityEngine;
 
 public class ElfCollisionResolverTests
 {
-    Elf CreateElfOfType(ColorTypeEnum elfType)
+    Elf CreateElfOfType(ColorTypeEnum elfType, float collisionCooldown = 0f)
     {
         var go = new GameObject();
         var elf = go.AddComponent<Elf>();
-        elf.Setup(new () { 
-            ColorType =  elfType
+        elf.Setup(new () {
+            ColorType = elfType,
+            CollisionCooldown = collisionCooldown
         });
         return elf;
     }
@@ -75,17 +76,56 @@ public class ElfCollisionResolverTests
     }
 
     [Test]
-    public void ElfCollisionResolverCanOnlyResolveRightTypes()
+    public void ElfCollisionResolverCanResolveForTwoDifferentElfs()
     {
         var elfCollisionResolver = new ElfCollisionResolver(null, null);
 
-        var go = new GameObject();
-        var elf1 = go.AddComponent<Elf>();
-        var elf2 = go.AddComponent<Elf>();
-        var rigidbody = go.AddComponent<Rigidbody>();
+        var elf1 = CreateElfOfType(ColorTypeEnum.Red);
+        var elf2 = CreateElfOfType(ColorTypeEnum.Red);
+        
+        Assert.True(elfCollisionResolver.CanResolve(elf1, elf2));
+    }
+
+    [Test]
+    public void ElfCollisionResolverCannotResolveForCollisionWithOneElf()
+    {
+        var elfCollisionResolver = new ElfCollisionResolver(null, null);
+
+        var elf1 = CreateElfOfType(ColorTypeEnum.Red);
+        Assert.False(elfCollisionResolver.CanResolve(elf1, elf1));
+    }
+
+    [Test]
+    public void ElfCollisionResolverCannotResolveForCollisionWithWrongTypes()
+    {
+        var elfCollisionResolver = new ElfCollisionResolver(null, null);
+
+        var elf1 = CreateElfOfType(ColorTypeEnum.Red);
+        var rigidbody = elf1.gameObject.AddComponent<Rigidbody>();
+
+        Assert.False(elfCollisionResolver.CanResolve(elf1, rigidbody));
+    }
+
+    [Test]
+    public void ElfCollisionResolverCannotResolveIfBothElfsAreOnCooldown()
+    {
+        var elfCollisionResolver = new ElfCollisionResolver(null, null);
+
+        var elf1 = CreateElfOfType(ColorTypeEnum.Red, 5f);
+        var elf2 = CreateElfOfType(ColorTypeEnum.Red, 5f);
+
+        Assert.False(elfCollisionResolver.CanResolve(elf1, elf2));
+    }
+    
+    [Test]
+    public void ElfCollisionResolverCanResolveIfAtLeastOneElfIsNotOnCooldown()
+    {
+        var elfCollisionResolver = new ElfCollisionResolver(null, null);
+
+        var elf1 = CreateElfOfType(ColorTypeEnum.Red);
+        var elf2 = CreateElfOfType(ColorTypeEnum.Red, 5f);
 
         Assert.True(elfCollisionResolver.CanResolve(elf1, elf2));
-        Assert.False(elfCollisionResolver.CanResolve(elf1, elf1)); // cannot resolve collision with itself
-        Assert.False(elfCollisionResolver.CanResolve(elf1, rigidbody));
+        Assert.True(elfCollisionResolver.CanResolve(elf2, elf1));
     }
 }
