@@ -6,7 +6,7 @@ namespace ElfsplosiveChristmas.Spawner
     public class AutoSpawner<T> : Spawner<T>, IUpdatableObject where T : MonoBehaviour
     {
         [Header("Auto Spawner")]
-        [SerializeField] float spawnIntervalInSeconds;
+        [SerializeField] protected float spawnIntervalInSeconds;
         private float deltaTimeSinceLastSpawn = float.MaxValue;
 
         public void UpdateObject(float deltaTime)

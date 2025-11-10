@@ -11,6 +11,12 @@ namespace ElfsplosiveChristmas.Spawner
         [SerializeField] private ElfSpawnerRenderer elfSpawnerRenderer;
         [SerializeField] private Transform spawnPoint;
         public ColorTypeEnum SpawnedElfType => elfData.Data.ColorType;
+        
+        public float SpawnRate
+        {
+            get => spawnIntervalInSeconds;
+            set => spawnIntervalInSeconds = value;
+        }
 
         public void SetColorConfiguration(ColorConfiguration colorConfiguration) =>
             elfSpawnerRenderer.Setup(colorConfiguration);
