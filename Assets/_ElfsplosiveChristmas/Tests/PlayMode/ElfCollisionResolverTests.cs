@@ -17,7 +17,7 @@ public class ElfCollisionResolverTests
         return elf;
     }
 
-    ElfCollisionResolver CreateResolver(Action<Elf> c1, Action<Elf, Elf> c2) =>
+    ElfCollisionResolver CreateResolver(Action<Elf, Elf> c1, Action<Elf, Elf> c2) =>
         new ElfCollisionResolver(c1, c2);
 
 
@@ -27,7 +27,7 @@ public class ElfCollisionResolverTests
         var elfsFromSameTypeCollided = false;
         var elfsFromDifferentTypeCollided = false;
         var elfCollisionResolver = CreateResolver(
-            (_) => { elfsFromSameTypeCollided = true; },
+            (_, _) => { elfsFromSameTypeCollided = true; },
             (_, _) => { elfsFromDifferentTypeCollided = true; }
         );
 
@@ -45,7 +45,7 @@ public class ElfCollisionResolverTests
         var elfsFromSameTypeCollided = false;
         var elfsFromDifferentTypeCollided = false;
         var elfCollisionResolver = CreateResolver(
-            (_) => { elfsFromSameTypeCollided = true; },
+            (_, _) => { elfsFromSameTypeCollided = true; },
             (_, _) => { elfsFromDifferentTypeCollided = true; }
         );
 
@@ -62,7 +62,7 @@ public class ElfCollisionResolverTests
     {
         var collisionResolvedCount = 0;
         var elfCollisionResolver = CreateResolver(
-            (_) => { collisionResolvedCount++; },
+            (_, _) => { collisionResolvedCount++; },
             null
         );
 

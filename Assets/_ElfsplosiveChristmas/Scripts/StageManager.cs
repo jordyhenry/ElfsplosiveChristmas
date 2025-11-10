@@ -51,9 +51,10 @@ namespace ElfsplosiveChristmas
             _collisionSystem.RegisterResolver(collisionResolver);
         }
 
-        void HandleCollisionBetweenElfsFromSameType(Elf elfTemplate)
+        void HandleCollisionBetweenElfsFromSameType(Elf e1, Elf e2)
         {
-            Debug.Log($"spawn elf {elfTemplate.ElfType}");
+            var spawnPosition = (e1.transform.position + e2.transform.position) / 2;
+            _spawnerSystem.SpawnElfAtPosition(e1.ElfType, spawnPosition);
         }
 
         void HandleCollisionBetweenElfsFromDifferentType(Elf e1, Elf e2)

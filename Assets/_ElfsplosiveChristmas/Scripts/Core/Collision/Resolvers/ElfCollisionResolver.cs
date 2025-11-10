@@ -1,13 +1,14 @@
 using System;
+using System.Numerics;
 
 namespace ElfsplosiveChristmas.Collision
 {
     public class ElfCollisionResolver : ICollisionResolver
     {
-        protected Action<Elf> _onElfsFromSameTypeCollide;
+        protected Action<Elf, Elf> _onElfsFromSameTypeCollide;
         protected Action<Elf, Elf> _onElfsFromDifferentTypeCollide;
 
-        public ElfCollisionResolver(Action<Elf> onElfsFromSameTypeCollide, Action<Elf, Elf> onElfsFromDifferentTypeCollide)
+        public ElfCollisionResolver(Action<Elf, Elf> onElfsFromSameTypeCollide, Action<Elf, Elf> onElfsFromDifferentTypeCollide)
         {
             _onElfsFromDifferentTypeCollide = onElfsFromDifferentTypeCollide;
             _onElfsFromSameTypeCollide = onElfsFromSameTypeCollide;
@@ -27,7 +28,7 @@ namespace ElfsplosiveChristmas.Collision
 
             if (e1.ElfType == e2.ElfType)
             {
-                _onElfsFromSameTypeCollide?.Invoke(e1);
+                _onElfsFromSameTypeCollide?.Invoke(e1, e2);
                 return;
             }
 
