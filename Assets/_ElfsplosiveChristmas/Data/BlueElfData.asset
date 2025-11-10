@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   data:
     ColorType: 2
-    AwarenessRadius: 1
+    AwarenessRadius: 2
     ArriveDistanceThreshold: 0.15
     WalkingSpeed: 3
     CollisionCooldown: 4
