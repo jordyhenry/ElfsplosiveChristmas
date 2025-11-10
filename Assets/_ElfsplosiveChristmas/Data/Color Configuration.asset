@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3bd66c1118ef714a974117cace6e844, type: 3}
+  m_Name: Color Configuration
+  m_EditorClassIdentifier: 
+  colorConfigurations:
+  - ColorType: 0
+    ElfColorSchema:
+      ShirtColor: {r: 1, g: 0, b: 0, a: 1}
+      SkirtColor: {r: 1, g: 0.3529412, b: 0.3529412, a: 1}
+      HatColor: {r: 1, g: 0.3529412, b: 0.3529412, a: 1}
+      ShoesColor: {r: 0.4627451, g: 0, b: 0, a: 1}
+      ScarfColor: {r: 0.4627451, g: 0, b: 0, a: 1}
+    ElfSpawnerColorSchema:
+      TopColor: {r: 1, g: 0.28773582, b: 0.28773582, a: 1}
+      Color1: {r: 1, g: 0, b: 0, a: 1}
+      Color2: {r: 1, g: 1, b: 1, a: 1}
+  - ColorType: 1
+    ElfColorSchema:
+      ShirtColor: {r: 0, g: 1, b: 0.09174371, a: 1}
+      SkirtColor: {r: 0.4764151, g: 1, b: 0.52364045, a: 1}
+      HatColor: {r: 0.4575472, g: 1, b: 0.5064743, a: 1}
+      ShoesColor: {r: 0, g: 0.5, b: 0.045098066, a: 1}
+      ScarfColor: {r: 0, g: 0.4716981, b: 0.042545345, a: 1}
+    ElfSpawnerColorSchema:
+      TopColor: {r: 0.3160377, g: 1, b: 0.42417908, a: 1}
+      Color1: {r: 0, g: 1, b: 0.013357401, a: 1}
+      Color2: {r: 1, g: 1, b: 1, a: 1}
+  - ColorType: 2
+    ElfColorSchema:
+      ShirtColor: {r: 0, g: 0.5172882, b: 1, a: 1}
+      SkirtColor: {r: 0.28702387, g: 0.3570558, b: 0.8113208, a: 1}
+      HatColor: {r: 0, g: 0.19517946, b: 1, a: 1}
+      ShoesColor: {r: 0, g: 0.2085073, b: 1, a: 1}
+      ScarfColor: {r: 0.2971698, g: 0.8590222, b: 1, a: 1}
+    ElfSpawnerColorSchema:
+      TopColor: {r: 0.3176471, g: 0.8847304, b: 1, a: 1}
+      Color1: {r: 0, g: 0.30689335, b: 1, a: 1}
+      Color2: {r: 1, g: 1, b: 1, a: 1}
+  - ColorType: 3
+    ElfColorSchema:
+      ShirtColor: {r: 0.94313097, g: 1, b: 0.33490568, a: 1}
+      SkirtColor: {r: 0.764151, g: 0.74013805, b: 0, a: 1}
+      HatColor: {r: 0.9740057, g: 1, b: 0.5801887, a: 1}
+      ShoesColor: {r: 1, g: 0.6227778, b: 0, a: 1}
+      ScarfColor: {r: 1, g: 0.86512184, b: 0.495283, a: 1}
+    ElfSpawnerColorSchema:
+      TopColor: {r: 1, g: 0.994378, b: 0, a: 1}
+      Color1: {r: 0.5566038, g: 0.47411555, b: 0, a: 1}
+      Color2: {r: 1, g: 1, b: 1, a: 1}
