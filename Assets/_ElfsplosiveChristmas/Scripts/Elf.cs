@@ -15,10 +15,11 @@ namespace ElfsplosiveChristmas
         [SerializeField] private ElfRenderer elfRenderer;
         
         private ElfData _elfData;
+        private float timeSinceLastCollision;
+        
         public ElfCollisionNotifier CollisionNotifier { get => collisionNotifier; }
         public ElfAI AI => elfAI;
         public ColorTypeEnum ElfType => _elfData.ColorType;
-        private float timeSinceLastCollision;
         public bool IsOnCollisionCooldown => timeSinceLastCollision < _elfData.CollisionCooldown;
 
         public void Setup(ElfData data)

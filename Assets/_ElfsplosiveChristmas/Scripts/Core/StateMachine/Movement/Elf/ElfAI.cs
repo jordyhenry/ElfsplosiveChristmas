@@ -26,10 +26,8 @@ namespace ElfsplosiveChristmas.State
             StartWander();
         }
 
-        public void UpdateStateMachine(float deltaTime)
-        {
+        public void UpdateStateMachine(float deltaTime) =>
             _stateMachine?.UpdateState(deltaTime);
-        }
 
         void StartWander() =>
             _stateMachine.ChangeState(new WanderState(_context));

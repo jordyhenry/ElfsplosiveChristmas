@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace ElfsplosiveChristmas.UI
 {
-    public class GameUIView : MonoBehaviour 
+    public class GameUIView : MonoBehaviour
     {
         [SerializeField] private ElfSpawnerView elfSpawnerViewPrefab;
         [SerializeField] private Transform elfSpawnerViewContainer;
@@ -33,12 +33,12 @@ namespace ElfsplosiveChristmas.UI
 
         void OnDisable() =>
             togglePanelButton.onClick.RemoveListener(HandleTogglePanelButtonClick);
-        
+
         void HandleTogglePanelButtonClick()
         {
             _isPanelVisible = !_isPanelVisible;
             elfSpawnerViewContainer.gameObject.SetActive(_isPanelVisible);
             togglePanelButtonText.text = _isPanelVisible ? "X" : "i";
-        }   
+        }
     }
 }

@@ -10,7 +10,7 @@ namespace ElfsplosiveChristmas.UI
         {
             _viewCollection = viewCollection;
         }
-        
+
         public GameUIViewController CreateGameUIViewController()
         {
             var gameUI = Object.Instantiate(_viewCollection.GameUIView);

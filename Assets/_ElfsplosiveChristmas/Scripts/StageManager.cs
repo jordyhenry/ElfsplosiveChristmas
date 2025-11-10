@@ -30,8 +30,8 @@ namespace ElfsplosiveChristmas
 
         void Update()
         {
-            var currentUpdatables = _updatableObjectList.ToArray();
-            foreach (var updatable in currentUpdatables)
+            var updatablesSnapshot = _updatableObjectList.ToArray();
+            foreach (var updatable in updatablesSnapshot)
             {
                 updatable.UpdateObject(Time.deltaTime);
             }
@@ -47,7 +47,7 @@ namespace ElfsplosiveChristmas
         void SetupSpawners()
         {
             var elfSpawners = FindObjectsOfType<ElfSpawner>().ToList();
-            _spawnerSystem = new(elfSpawners, HandleElfSpawn, stageColorConfiguration);
+            _spawnerSystem = new(elfSpawners, stageColorConfiguration, HandleElfSpawn);
         }
 
         void SetupCollisionSystem()
@@ -83,6 +83,7 @@ namespace ElfsplosiveChristmas
 
         void HandleCollisionBetweenElfsFromDifferentType(Elf e1, Elf e2)
         {
+            // todo: explosionSpawner.Spawn()
             _spawnerSystem.UnspawnElf(e1);
             _spawnerSystem.UnspawnElf(e2);
         }

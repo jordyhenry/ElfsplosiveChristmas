@@ -10,7 +10,7 @@ namespace ElfsplosiveChristmas.Spawner
     {
         private Dictionary<ColorTypeEnum, ElfSpawner> _elfSpawnersByType = new();
 
-        public SpawnerSystem(List<ElfSpawner> elfSpawners, Action<Elf> onElfSpawned, ColorConfigurationScriptable stageColorConfiguration)
+        public SpawnerSystem(List<ElfSpawner> elfSpawners, ColorConfigurationScriptable stageColorConfiguration, Action<Elf> onElfSpawned)
         {
             SetupElfSpawners(elfSpawners, onElfSpawned, stageColorConfiguration);
         }
